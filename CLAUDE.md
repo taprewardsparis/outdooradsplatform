@@ -16,7 +16,7 @@ count people on-device, work offline and sync in batches.
 - **Counting thresholds, repeat interval, location age limit, sync interval** are settings, not constants.
 - **Landscape-only** playback. One active earning device per account (data model allows more later).
 - **Business rules live in plain TypeScript in `packages/domain`** (no Node-only or vendor-only imports) so they run in the browser, Android, and Supabase functions alike.
-- **No GitHub spend:** never add GitHub Actions workflows, Codespaces or other paid GitHub features. Run all tests in your session and report real results in the PR. No throwaway branches or merges.
+- **GitHub spend:** run tests in your session and report real results in the PR; don't rely on GitHub Actions. Propose a workflow only when it clearly makes sense, with its reason and expected minutes, never on every push, and add it only after founder approval. No throwaway branches or merges.
 - No secrets in the repo. Test/sandbox payment keys only. Never deploy to stores, charge, or pay out without explicit founder approval.
 - Don't build deferred features (see decision log and `docs/decisions/deferred.md` when it exists).
 

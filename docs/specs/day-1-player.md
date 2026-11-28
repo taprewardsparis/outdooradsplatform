@@ -10,7 +10,8 @@ Decision references are to `docs/decisions/decision-log.md`.
 - pnpm workspace, TypeScript strict everywhere.
 - `apps/app`: React + Vite. `packages/domain`: pure TS, no runtime dependencies beyond a schema validator (zod).
 - Vitest for unit tests; Playwright (Chromium) for browser tests.
-- **No GitHub Actions or any paid GitHub feature (#25).** Do not add a `.github/workflows` folder. Typecheck, unit tests and browser tests are run inside the Claude Code session; the PR lists the exact commands run and their real output summary.
+- No GitHub Actions workflow in Day 1 (#25, #25a). Typecheck, unit tests and browser tests are run inside the Claude Code session; the PR lists the exact commands run and their real output summary.
+- Web hosting is Cloudflare Pages building from the repo (#26). The repo must build there with **build command `pnpm build`** from the repo root, **output folder `apps/app/dist`**, and a `.nvmrc` pinning Node 22. Commit `pnpm-lock.yaml`.
 - Android: Capacitor project under `apps/app/android`. The debug APK is built inside the Claude Code session and handed to the founder as a file (#11, #25).
 - Fill in the Commands section of `CLAUDE.md`.
 
@@ -68,5 +69,5 @@ Toggle on the player screen showing: current ad and slot timer, orientation, wak
 | 6 | PR description lists tests actually run with results, known limitations (e.g. iOS wake-lock behaviour), and open questions | Review |
 
 ## 9. Needed from the founder for the device test
-- A test link over HTTPS (needed for camera on iPhone): free static hosting connected to this repo, building on the host's side (not GitHub Actions), only when main changes. Advisor recommendation: Cloudflare Pages. **OPEN — founder to choose (#26).**
+- A test link over HTTPS (needed for camera on iPhone): Cloudflare Pages connected to this repo, deploying from main only (#26).
 - Devices: one iPhone or iPad, one Android phone or tablet.

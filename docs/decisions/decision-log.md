@@ -32,5 +32,6 @@ Each entry is tagged **FOUNDER** (founder's decision — fixed) or **ADVISOR DEF
 | 22 | Slot and rotation | 10-second slots (adjustable setting); simple rotation; never the same ad twice in a row when another is eligible. | FOUNDER |
 | 23 | Sync interval | Every 5 minutes (adjustable setting), plus on reconnect and on Stop. | FOUNDER |
 | 24 | Pricing | Fixed CPM, $10 starting default; owner 75% / platform 25%. Adjustable settings. | FOUNDER |
-| 25 | No GitHub spend | No GitHub Actions, Codespaces or other paid GitHub features. Tests run inside the Claude Code session and their real results are written in the PR. Android builds are produced in the session and delivered as a file. Merge only finished, reviewed slices — no throwaway branches or merges. | FOUNDER |
-| 26 | Web test hosting | Supabase does not host web apps; a free static host is needed for the HTTPS test link. | OPEN — advisor recommends Cloudflare Pages, building from Cloudflare's side (no GitHub Actions), only on merges to main |
+| 25 | GitHub spend | Don't rely on GitHub Actions or use them frivolously; use them when they make sense. By default, tests run inside the Claude Code session and their real results are written in the PR, and the Android build is produced in the session. Merge only finished, reviewed slices — no throwaway branches or merges. | FOUNDER |
+| 25a | Adding a workflow | Any GitHub Actions workflow is proposed in a PR with its reason and expected monthly minutes, never triggered on every push, and added only after founder approval. | ADVISOR DEFAULT |
+| 26 | Web test hosting | Cloudflare Pages (free), building on Cloudflare's side, production deploys only from main, no preview builds for other branches. Supabase does not host web apps. | FOUNDER |
