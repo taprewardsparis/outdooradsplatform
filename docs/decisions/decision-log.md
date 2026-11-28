@@ -34,4 +34,5 @@ Each entry is tagged **FOUNDER** (founder's decision — fixed) or **ADVISOR DEF
 | 24 | Pricing | Fixed CPM, $10 starting default; owner 75% / platform 25%. Adjustable settings. | FOUNDER |
 | 25 | GitHub spend | Don't rely on GitHub Actions or use them frivolously; use them when they make sense. By default, tests run inside the Claude Code session and their real results are written in the PR, and the Android build is produced in the session. Merge only finished, reviewed slices — no throwaway branches or merges. | FOUNDER |
 | 25a | Adding a workflow | Any GitHub Actions workflow is proposed in a PR with its reason and expected monthly minutes, never triggered on every push, and added only after founder approval. | ADVISOR DEFAULT |
-| 26 | Web test hosting | Cloudflare Pages (free), building on Cloudflare's side, production deploys only from main, no preview builds for other branches. Supabase does not host web apps. | FOUNDER |
+| 26 | Web test hosting | Cloudflare (free), building on Cloudflare's side, production deploys only from main, no builds for other branches. Supabase does not host web apps. | FOUNDER |
+| 26a | Cloudflare product | Workers with static assets (Cloudflare's current default flow) rather than the legacy Pages flow, to avoid a later migration. | ADVISOR DEFAULT |
