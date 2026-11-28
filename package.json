@@ -1,0 +1,12 @@
+{
+  "name": "outdooradsplatform",
+  "private": true,
+  "packageManager": "pnpm@10.28.0",
+  "scripts": {
+    "build": "pnpm --filter @oap/domain build && pnpm --filter @oap/app build",
+    "dev": "pnpm --filter @oap/app dev",
+    "typecheck": "pnpm -r typecheck",
+    "test": "pnpm -r test",
+    "test:browser": "pnpm --filter @oap/app test:browser"
+  }
+}
