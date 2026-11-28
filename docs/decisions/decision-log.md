@@ -29,6 +29,8 @@ Each entry is tagged **FOUNDER** (founder's decision — fixed) or **ADVISOR DEF
 | 19 | Ad media storage | Supabase storage during build and internal testing (throwaway test data). Switch to a no-download-fee store (e.g. Cloudflare R2) before onboarding real outside customers; test data may be deleted rather than migrated. | FOUNDER |
 | 20 | Media size | Uploaded ads are converted to small device versions (e.g. 720p, low bitrate); each device downloads each file once and caches it. | ADVISOR DEFAULT |
 | 21 | Repository | github.com/taprewardsparis/outdooradsplatform (private). | FOUNDER |
-| 22 | Slot and rotation | 10-second slots; simple rotation; never the same ad twice in a row when another is eligible. | FOUNDER (Blueprint, agreed rotation) |
-| 23 | Sync interval | Every 5 minutes, plus on reconnect and on Stop. Setting. | ADVISOR DEFAULT |
-| 24 | Pricing | Fixed CPM, $10 starting default; owner 75% / platform 25%. Commercial hypotheses, settings. | ADVISOR DEFAULT (Blueprint PROPOSED) |
+| 22 | Slot and rotation | 10-second slots (adjustable setting); simple rotation; never the same ad twice in a row when another is eligible. | FOUNDER |
+| 23 | Sync interval | Every 5 minutes (adjustable setting), plus on reconnect and on Stop. | FOUNDER |
+| 24 | Pricing | Fixed CPM, $10 starting default; owner 75% / platform 25%. Adjustable settings. | FOUNDER |
+| 25 | No GitHub spend | No GitHub Actions, Codespaces or other paid GitHub features. Tests run inside the Claude Code session and their real results are written in the PR. Android builds are produced in the session and delivered as a file. Merge only finished, reviewed slices — no throwaway branches or merges. | FOUNDER |
+| 26 | Web test hosting | Supabase does not host web apps; a free static host is needed for the HTTPS test link. | OPEN — advisor recommends Cloudflare Pages, building from Cloudflare's side (no GitHub Actions), only on merges to main |

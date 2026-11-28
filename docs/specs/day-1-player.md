@@ -10,8 +10,8 @@ Decision references are to `docs/decisions/decision-log.md`.
 - pnpm workspace, TypeScript strict everywhere.
 - `apps/app`: React + Vite. `packages/domain`: pure TS, no runtime dependencies beyond a schema validator (zod).
 - Vitest for unit tests; Playwright (Chromium) for browser tests.
-- GitHub Actions on every PR: typecheck, unit tests, browser tests. Keep total CI time short (free minutes).
-- Android: Capacitor project under `apps/app/android`. A separate **manually triggered** workflow builds a debug APK and uploads it as a build artifact. Not run on every PR. (#11, #17)
+- **No GitHub Actions or any paid GitHub feature (#25).** Do not add a `.github/workflows` folder. Typecheck, unit tests and browser tests are run inside the Claude Code session; the PR lists the exact commands run and their real output summary.
+- Android: Capacitor project under `apps/app/android`. The debug APK is built inside the Claude Code session and handed to the founder as a file (#11, #25).
 - Fill in the Commands section of `CLAUDE.md`.
 
 ## 2. Player behaviour
@@ -46,7 +46,7 @@ Decision references are to `docs/decisions/decision-log.md`.
 ## 6. Diagnostics panel
 Toggle on the player screen showing: current ad and slot timer, orientation, wake lock held, camera status and fresh-frame ratio, location (accuracy, age, source), connection state, plays saved, last record (JSON).
 
-## 7. Tests (must run in CI)
+## 7. Tests (run in the Claude Code session; results reported in the PR)
 - Unit: event schema validation; rotation never repeats with ≥2 ads; settings defaults.
 - Browser (Playwright, fake camera via Chromium fake media stream, mocked geolocation):
   1. Start → ads play in landscape, one record saved per completed slot.
@@ -60,13 +60,13 @@ Toggle on the player screen showing: current ad and slot timer, orientation, wak
 ## 8. Acceptance criteria
 | # | Criterion | Check |
 |---|---|---|
-| 1 | CI green on the PR (typecheck, unit, browser tests) | CI |
-| 2 | Debug APK built by the manual workflow and installable on an Android device | Founder device test |
+| 1 | Typecheck, unit and browser tests all pass, run in the session; PR shows commands and results | Review |
+| 2 | Debug APK built in the session, delivered as a file, installable on an Android device | Founder device test |
 | 3 | On an iPhone/iPad (Safari, via the test link) and on Android: Start, ads play landscape, rotate/lock/Stop behave as in section 2, camera light goes off on Stop | Founder device test |
 | 4 | Airplane mode after first load: ads keep playing; plays-saved counter keeps rising | Founder device test |
 | 5 | Diagnostics shows location with age and source on every play | Founder device test |
 | 6 | PR description lists tests actually run with results, known limitations (e.g. iOS wake-lock behaviour), and open questions | Review |
 
 ## 9. Needed from the founder for the device test
-- A test link over HTTPS (needed for camera on iPhone): free static hosting connected to this repo. Advisor recommendation: Cloudflare Pages (free; same provider as the future ad storage). **OPEN — founder to choose.**
+- A test link over HTTPS (needed for camera on iPhone): free static hosting connected to this repo, building on the host's side (not GitHub Actions), only when main changes. Advisor recommendation: Cloudflare Pages. **OPEN — founder to choose (#26).**
 - Devices: one iPhone or iPad, one Android phone or tablet.
