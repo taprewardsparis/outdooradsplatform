@@ -1,0 +1,50 @@
+{
+  "manifest_version": 1,
+  "ads": [
+    {
+      "id": "test-01",
+      "version": 1,
+      "type": "image",
+      "sha256": "ada30279e3f877d54264d1afc1de7cf4e403e765dd1a60be5930506494531644",
+      "bytes": 38864,
+      "duration_ms": 10000,
+      "url": "/ads/test-01.jpg"
+    },
+    {
+      "id": "test-02",
+      "version": 1,
+      "type": "image",
+      "sha256": "b984a8854c7c4ee54b8094c0af6b8ad01890ee0cda83144d2198e6b7d128af0b",
+      "bytes": 37336,
+      "duration_ms": 10000,
+      "url": "/ads/test-02.jpg"
+    },
+    {
+      "id": "test-03",
+      "version": 1,
+      "type": "image",
+      "sha256": "67c4af39e3cbc1f5bc5494368202ec444c22e4cd99eca9851a0a7feb89bae0b7",
+      "bytes": 33271,
+      "duration_ms": 10000,
+      "url": "/ads/test-03.jpg"
+    },
+    {
+      "id": "test-04",
+      "version": 1,
+      "type": "video",
+      "sha256": "b19bb3eabc63fa88c7733287d3a4eb6620f62303942e9da701efe28921d830e4",
+      "bytes": 86140,
+      "duration_ms": 8000,
+      "url": "/ads/test-04.mp4"
+    },
+    {
+      "id": "test-05",
+      "version": 1,
+      "type": "video",
+      "sha256": "34cecf7725969f53bea9df377b49b956b554d07984c09ccbd55db569235d0ed9",
+      "bytes": 84721,
+      "duration_ms": 8000,
+      "url": "/ads/test-05.mp4"
+    }
+  ]
+}

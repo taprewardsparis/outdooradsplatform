@@ -37,4 +37,17 @@ docs/device-tests/ scripts and results of real-device runs
 - Keep it simple. If a choice adds a service, account, key or framework, stop and flag it in the PR instead of adding it.
 
 ## Commands
-(Filled in by the Day 1 PR: install, dev server, unit tests, browser tests, Android build.)
+Requires Node 22 and pnpm (version pinned in `package.json`).
+```
+pnpm install                         # install everything
+pnpm dev                             # dev server (camera needs https or localhost)
+pnpm typecheck                       # TypeScript checks, all packages
+pnpm test                            # unit tests (packages/domain)
+pnpm test:browser                    # browser tests: builds, serves, runs Playwright with a fake camera
+                                     #   uses system Chrome; override with CHROME_PATH=/path/to/chrome
+pnpm build                           # production web build -> apps/app/dist (what Cloudflare deploys)
+scripts/make-test-ads.sh             # regenerate the 5 synthetic test ads + test-manifest.json (needs ffmpeg)
+pnpm --filter @oap/app android:sync  # build web + copy into the Android project (apps/app/android)
+cd apps/app/android && ./gradlew assembleDebug   # debug APK (needs Android SDK; not available in cloud sessions)
+```
+Testing tip: any setting can be overridden in the URL for testing, e.g. `/?slotSeconds=3`.

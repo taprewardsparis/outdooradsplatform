@@ -36,3 +36,6 @@ Each entry is tagged **FOUNDER** (founder's decision — fixed) or **ADVISOR DEF
 | 25a | Adding a workflow | Any GitHub Actions workflow is proposed in a PR with its reason and expected monthly minutes, never triggered on every push, and added only after founder approval. | ADVISOR DEFAULT |
 | 26 | Web test hosting | Cloudflare (free), building on Cloudflare's side, production deploys only from main, no builds for other branches. Supabase does not host web apps. | FOUNDER |
 | 26a | Cloudflare product | Workers with static assets (Cloudflare's current default flow) rather than the legacy Pages flow, to avoid a later migration. | ADVISOR DEFAULT |
+| 27 | Fresh vs last-known location | A fix younger than 15 s is recorded as `fresh`, older as `last_known` (setting `locationFreshMs`). Recording only; billability is #8. | ADVISOR DEFAULT |
+| 28 | Short video ads | A video shorter than the slot plays once and holds its last frame until the slot ends; never looped into an extra play. | ADVISOR DEFAULT (Blueprint 8.3) |
+| 29 | Android test builds | Cloud Claude Code sessions cannot reach Google's Android build servers, so the APK cannot be built in-session. | OPEN — see `docs/proposals/android-build.md` |
